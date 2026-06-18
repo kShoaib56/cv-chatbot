@@ -1,5 +1,9 @@
 # CV Chatbot
 
+![Python](https://img.shields.io/badge/python-3.10-blue)
+[![CI](https://github.com/kShoaib56/cv-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/kShoaib56/cv-chatbot/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 An AI-powered CV assistant that answers questions about a resume, suggests improvements, and keeps conversation history. The project combines Azure OpenAI for natural-language responses, Azure AI Search for CV retrieval, and Azure Cosmos DB for persistent chat memory.
 
 ## Features
@@ -27,9 +31,25 @@ cv-chatbot/
 |-- services/
 |   |-- cosmos_service.py
 |   |-- openai_service.py
+|   |-- prompts.py
 |   `-- search_service.py
-`-- utils/
-    `-- helpers.py
+|-- utils/
+|   |-- constants.py
+|   |-- exceptions.py
+|   |-- helpers.py
+|   |-- retry.py
+|   |-- session.py
+|   `-- validators.py
+|-- tests/
+|   |-- test_config.py
+|   |-- test_cosmos_service.py
+|   |-- test_helpers.py
+|   |-- test_main.py
+|   |-- test_openai_service.py
+|   `-- test_search_service.py
+|-- .github/workflows/ci.yml
+|-- Dockerfile
+`-- docker-compose.yml
 ```
 
 ## Getting Started
@@ -82,6 +102,22 @@ COSMOS_CONTAINER_NAME=
 
 ```bash
 python main.py
+```
+
+## Development
+
+```bash
+# Install dev dependencies
+pip install -r requirements-dev.txt
+
+# Run tests
+pytest
+
+# Lint
+ruff check .
+
+# Type check
+mypy .
 ```
 
 ## Security
