@@ -1,0 +1,40 @@
+from azure.search.documents import SearchClient
+from azure.core.credentials import AzureKeyCredential
+from config import (
+    AZURE_SEARCH_ENDPOINT,
+    AZURE_SEARCH_KEY,
+    AZURE_SEARCH_INDEX,
+)
+
+
+def search_documents(query):
+    missing = [
+        name
+        for name, value in [
+            ("AZURE_SEARCH_ENDPOINT", AZURE_SEARCH_ENDPOINT),
+            ("AZURE_SEARCH_KEY", AZURE_SEARCH_KEY),
+            ("AZURE_SEARCH_INDEX", AZURE_SEARCH_INDEX),
+        ]
+        if not value
+    ]
+    if missing:
+        return f"Missing required configuration: {', '.join(missing)}"
+
+    try:
+        client = SearchClient(
+            endpoint=AZURE_SEARCH_ENDPOINT,
+            index_name=AZURE_SEARCH_INDEX,
+            credential=AzureKeyCredential(AZURE_SEARCH_KEY),
+        )
+
+        results = client.search(search_text=query, top=8)  # increase coverage
+
+        docs = []
+        for r in results:
+            section = r.get("section", "Unknown section")
+            docs.append(f"{section}: {r['text']}")
+
+        return docs
+
+    except Exception as e:
+        return f"Error: {e}"
