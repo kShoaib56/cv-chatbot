@@ -14,7 +14,7 @@ except Exception as e:
     container = None
 
 
-def get_history(session_id):
+def get_history(session_id: str) -> list[dict[str, str]]:
     if not container:
         return []
     try:
@@ -24,7 +24,7 @@ def get_history(session_id):
         return []
 
 
-def save_message(session_id, role, content):
+def save_message(session_id: str, role: str, content: str) -> None:
     if not container:
         return
     try:
