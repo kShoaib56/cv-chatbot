@@ -23,7 +23,7 @@ def get_history(session_id: str) -> list[dict[str, str]]:
         item = container.read_item(item=session_id, partition_key=session_id)
         return item.get("history", [])
     except Exception as e:
-        raise CosmosError("Failed to retrieve history: {e}") from e
+        raise CosmosError(f"Failed to retrieve history: {e}") from e
 
 
 def save_message(session_id: str, role: str, content: str) -> None:
@@ -44,4 +44,4 @@ def save_message(session_id: str, role: str, content: str) -> None:
             "history": history
         })
     except Exception as e:
-        raise CosmosError("Failed to save message: {e}") from e
+        raise CosmosError(f"Failed to save message: {e}") from e

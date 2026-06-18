@@ -20,7 +20,7 @@ def search_documents(query: str) -> list[str] | str:
         if not value
     ]
     if missing:
-        raise ConfigurationError("Missing required configuration: {', '.join(missing)}")
+        raise ConfigurationError(f"Missing required configuration: {', '.join(missing)}")
 
     try:
         client = SearchClient(
@@ -34,9 +34,9 @@ def search_documents(query: str) -> list[str] | str:
         docs = []
         for r in results:
             section = r.get("section", "Unknown section")
-            docs.append("{section}: {r['text']}")
+            docs.append(f"{section}: {r['text']}")
 
         return docs
 
     except Exception as e:
-        raise SearchError("Search query failed: {e}") from e
+        raise SearchError(f"Search query failed: {e}") from e
