@@ -2,6 +2,8 @@
 
 Provides a small helper to call Azure OpenAI's chat completions.
 """
+from __future__ import annotations
+
 from openai import AzureOpenAI
 
 from config import (
