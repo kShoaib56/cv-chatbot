@@ -6,6 +6,7 @@ SESSION_ID: str = "session-123"
 
 
 def main() -> None:
+    """Run the CV chatbot CLI loop with search, AI, and memory."""
     print("CV Chatbot with memory")
 
     while True:
