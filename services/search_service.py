@@ -7,7 +7,7 @@ from config import (
 )
 
 
-def search_documents(query):
+def search_documents(query: str) -> list[str] | str:
     missing = [
         name
         for name, value in [
