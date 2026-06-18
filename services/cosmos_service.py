@@ -4,6 +4,7 @@ from config import (
     COSMOS_DATABASE_NAME,
     COSMOS_CONTAINER_NAME,
 )
+from utils.exceptions import CosmosError
 
 try:
     client = CosmosClient.from_connection_string(COSMOS_CONNECTION_STRING)
@@ -21,8 +22,8 @@ def get_history(session_id: str) -> list[dict[str, str]]:
     try:
         item = container.read_item(item=session_id, partition_key=session_id)
         return item.get("history", [])
-    except:
-        return []
+    except Exception as e:
+        raise CosmosError("Failed to retrieve history: {e}") from e
 
 
 def save_message(session_id: str, role: str, content: str) -> None:
@@ -43,4 +44,4 @@ def save_message(session_id: str, role: str, content: str) -> None:
             "history": history
         })
     except Exception as e:
-        print("Cosmos error:", e)
+        raise CosmosError("Failed to save message: {e}") from e
