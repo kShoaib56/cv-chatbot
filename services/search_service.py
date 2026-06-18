@@ -5,6 +5,7 @@ from config import (
     AZURE_SEARCH_KEY,
     AZURE_SEARCH_INDEX,
 )
+from utils.exceptions import ConfigurationError, SearchError
 
 
 def search_documents(query: str) -> list[str] | str:
@@ -19,7 +20,7 @@ def search_documents(query: str) -> list[str] | str:
         if not value
     ]
     if missing:
-        return f"Missing required configuration: {', '.join(missing)}"
+        raise ConfigurationError("Missing required configuration: {', '.join(missing)}")
 
     try:
         client = SearchClient(
@@ -28,14 +29,14 @@ def search_documents(query: str) -> list[str] | str:
             credential=AzureKeyCredential(AZURE_SEARCH_KEY),
         )
 
-        results = client.search(search_text=query, top=8)  # increase coverage
+        results = client.search(search_text=query, top=8)
 
         docs = []
         for r in results:
             section = r.get("section", "Unknown section")
-            docs.append(f"{section}: {r['text']}")
+            docs.append("{section}: {r['text']}")
 
         return docs
 
     except Exception as e:
-        return f"Error: {e}"
+        raise SearchError("Search query failed: {e}") from e
