@@ -2,10 +2,10 @@ from services.search_service import search_documents
 from services.openai_service import ask_ai
 from services.cosmos_service import get_history, save_message
 
-SESSION_ID = "session-123"
+SESSION_ID: str = "session-123"
 
 
-def main():
+def main() -> None:
     print("CV Chatbot with memory")
 
     while True:
