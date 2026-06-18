@@ -15,6 +15,7 @@ except Exception as e:
 
 
 def get_history(session_id: str) -> list[dict[str, str]]:
+    """Retrieve chat history for a given session from Cosmos DB."""
     if not container:
         return []
     try:
@@ -25,6 +26,7 @@ def get_history(session_id: str) -> list[dict[str, str]]:
 
 
 def save_message(session_id: str, role: str, content: str) -> None:
+    """Save a chat message to Cosmos DB for the given session."""
     if not container:
         return
     try:
