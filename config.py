@@ -7,6 +7,7 @@ control.
 
 import os
 from pathlib import Path
+from typing import Final
 
 
 def _load_local_dotenv(dotenv_path: str = ".env") -> None:
@@ -30,18 +31,16 @@ def _load_local_dotenv(dotenv_path: str = ".env") -> None:
 _load_local_dotenv()
 
 # Prefer explicit AZURE_OPENAI_API_KEY; fall back to OPENAI_API_KEY for compat.
-AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY") or ""
-AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT", "")
-AZURE_OPENAI_DEPLOYMENT = os.getenv("AZURE_OPENAI_DEPLOYMENT", "")
-# Configurable API version; default kept to a commonly supported value.
-AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "2023-05-15")
+AZURE_OPENAI_API_KEY: Final[str] = os.getenv("AZURE_OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY") or ""
+AZURE_OPENAI_ENDPOINT: Final[str] = os.getenv("AZURE_OPENAI_ENDPOINT", "")
+AZURE_OPENAI_DEPLOYMENT: Final[str] = os.getenv("AZURE_OPENAI_DEPLOYMENT", "")
+AZURE_OPENAI_API_VERSION: Final[str] = os.getenv("AZURE_OPENAI_API_VERSION", "2023-05-15")
 
-# Azure Search settings
-AZURE_SEARCH_ENDPOINT = os.getenv("AZURE_SEARCH_ENDPOINT", "")
-AZURE_SEARCH_KEY = os.getenv("AZURE_SEARCH_KEY", "")
-AZURE_SEARCH_INDEX = os.getenv("AZURE_SEARCH_INDEX", "")
-# Azure Cosmos DB settings
-COSMOS_CONNECTION_STRING = os.getenv("COSMOS_CONNECTION_STRING", "")
-COSMOS_DATABASE_NAME = os.getenv("COSMOS_DATABASE_NAME", "")
-COSMOS_CONTAINER_NAME = os.getenv("COSMOS_CONTAINER_NAME", "")
+AZURE_SEARCH_ENDPOINT: Final[str] = os.getenv("AZURE_SEARCH_ENDPOINT", "")
+AZURE_SEARCH_KEY: Final[str] = os.getenv("AZURE_SEARCH_KEY", "")
+AZURE_SEARCH_INDEX: Final[str] = os.getenv("AZURE_SEARCH_INDEX", "")
+
+COSMOS_CONNECTION_STRING: Final[str] = os.getenv("COSMOS_CONNECTION_STRING", "")
+COSMOS_DATABASE_NAME: Final[str] = os.getenv("COSMOS_DATABASE_NAME", "")
+COSMOS_CONTAINER_NAME: Final[str] = os.getenv("COSMOS_CONTAINER_NAME", "")
 
