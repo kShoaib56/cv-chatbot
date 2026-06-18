@@ -12,6 +12,7 @@ from config import (
     AZURE_OPENAI_DEPLOYMENT,
     AZURE_OPENAI_API_VERSION,
 )
+from utils.exceptions import ConfigurationError, OpenAIError
 
 
 def _create_client() -> AzureOpenAI:
@@ -37,7 +38,7 @@ def ask_ai(question: str) -> str:
             ]
             if not value
         ]
-        return f"Missing required configuration: {', '.join(missing)}"
+        raise ConfigurationError(f"Missing required configuration: {', '.join(missing)}")
 
     try:
         client = _create_client()
@@ -50,6 +51,5 @@ def ask_ai(question: str) -> str:
         )
 
         return response.choices[0].message.content
-    except Exception as exc:  # keep broad to avoid crashing the app
-        # Return fuller error to help debugging (preserve original type)
-        return f"Error calling OpenAI: {exc!r}"
+    except Exception as exc:
+        raise OpenAIError(f"Error calling OpenAI: {exc!r}") from exc
