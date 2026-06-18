@@ -11,6 +11,7 @@ from typing import Final
 
 
 def _load_local_dotenv(dotenv_path: str = ".env") -> None:
+    """Load environment variables from a .env file if it exists."""
     path = Path(dotenv_path)
     if not path.is_file():
         return
