@@ -8,6 +8,7 @@ from config import (
 
 
 def search_documents(query: str) -> list[str] | str:
+    """Search Azure AI Search index for CV content matching the query."""
     missing = [
         name
         for name, value in [
